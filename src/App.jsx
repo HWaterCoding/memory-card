@@ -1,9 +1,33 @@
-
 // Imports
-
-
+import { useState, useEffect } from "react"
 
 export default function App() {
+    const [cards, setCards] = useState([]);
+    const [selectedCards, setSelectedCards] = useState([]);
+    const [highScore, setHighScore] = useState(0);
+    const score = selectedCards.length;
+
+    function handleCardClick(){
+        
+    }
+    
+    function shuffleCards(cards){
+        // Need a function to randomly re-arrange all cards
+    }
+
+    async function fetchCards(){
+        // API-calling function to get 20 cards
+
+        // Take info from API and create a newObj with id, name, imageUrl
+        // Push into the cards Array
+    }
+
+    useEffect(() =>{
+        // use effect to fetch the data from the API
+    }, [])
+
+
+
     return (
         <div className="page-container">
             {/* Make the header a component */}
@@ -34,24 +58,9 @@ export default function App() {
 
 // Body of document will contain container for a 5x4 grid of 20 photo-cards (One Piece themed)
 // Attach a One Piece theme background image to the body of the document
-// We will need a component responsible for fetching and displaying the images from an API. 
 
-// Create a Card Manager component to .map() through each cards info and create a Photo Card for them
-// This is where the score variables will be held.
-// This component should contain a function that randomly shuffles the cards order anytime someone clicks a card. (We will have to write this as a callback to attach to each individual PhotoCard component)
-
-
-// Each Photo Card can be it's own component 
-// Each Photo Card component can contain a picture of the card, as well as some text underneath it.
-// Attach on on-click event to the parent-container-div of the Photo Card
+// CardGrid component should contain a function that randomly shuffles the cards order anytime someone clicks a card. (We will have to write this as a callback to attach to each individual PhotoCard component)
 
 // Create a component to keep track of the score, as well. Each time a unique card is successfully chosen, increment the score. When the game ends, save that score to a state variable.
 
-
 // Footer will simply contain a link to Github
-
-// Components needed:
-// 1. Header
-// 2. Scoreboard
-// 3. CardGrid
-// 4. PhotoCard

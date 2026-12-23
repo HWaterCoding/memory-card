@@ -3,11 +3,12 @@ import { useState } from "react"
 export default function Header(){
     // State needed:
     // Track if the instructions are currently being displayed or not
-    const [isDisplayed, setIsDisplayed] = useState(false);
+    const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
 
     // onClick function for handling the display and closing of the instructions section
     function handleClickInstructions(){
-        return isDisplayed ? "display" : "hide";
+        isInstructionsOpen ? "display" : "hide";
+        setIsInstructionsOpen(!isInstructionsOpen);
     }
 
     return (
@@ -18,7 +19,7 @@ export default function Header(){
                 Instructions
             </button>
             <div className="instructions-card">
-                {/* {isDisplayed ?? <InstructionCard />} */}
+                {/* {isInstructionsOpen ?? <InstructionCard />} */}
             </div>
         </header>
     )
