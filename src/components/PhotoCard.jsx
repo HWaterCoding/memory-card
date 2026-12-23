@@ -1,9 +1,9 @@
-export default function PhotoCard(){
-    
+import { useState } from "react"
+
+export default function PhotoCard({ id, image, handleCardClick }){
     return (
-        <div className="photo-card">
+        <div className="photo-card" onClick={handleCardClick}>
             {/* image element on top */}
-            {/* image description below */}
         </div>
     )
 }

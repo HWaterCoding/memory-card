@@ -6,8 +6,8 @@ export default function Header(){
     const [isDisplayed, setIsDisplayed] = useState(false);
 
     // onClick function for handling the display and closing of the instructions section
-    handleClickInstructions(){
-
+    function handleClickInstructions(){
+        return isDisplayed ? "display" : "hide";
     }
 
     return (
@@ -18,7 +18,7 @@ export default function Header(){
                 Instructions
             </button>
             <div className="instructions-card">
-
+                {/* {isDisplayed ?? <InstructionCard />} */}
             </div>
         </header>
     )
