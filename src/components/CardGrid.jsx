@@ -5,9 +5,13 @@ export default function CardGrid({ cards, handleCardClick }){
 
     return (
         <div className="card-grid-container">
+            {/* map through data to retrieve and create all cards in grid */}
             {cards.map((card) =>{
-                {/* map through data to retrieve and create all cards in grid */}
-                <PhotoCard id={card.id} imageUrl={card.imageUrl}/>
+                <PhotoCard 
+                    id={card.id} 
+                    imageUrl={card.imageUrl} 
+                    handleCardClick={handleCardClick}
+                />
             })}
         </div>
     )

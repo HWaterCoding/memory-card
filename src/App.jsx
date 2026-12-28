@@ -1,25 +1,64 @@
 // Imports
 import { useState, useEffect } from "react"
+import CardGrid from "./components/CardGrid.jsx";
+import Header from "./components/Header.jsx";
+import Scoreboard from "./components/ScoreBoard.jsx";
 
 export default function App() {
     const [cards, setCards] = useState([]);
     const [selectedCards, setSelectedCards] = useState([]);
     const [highScore, setHighScore] = useState(0);
+    const [isGameOver, setIsGameOver] = useState(false);
     const score = selectedCards.length;
 
-    function handleCardClick(){
-        
+    function handleCardClick(cardId){
+        // Make sure the game is not in an "over" state (probably can't happen later)
+        if(isGameOver) return;
+        // Check if the ID attached to the card clicked is already in the selectedCards state (includes() method)
+        const hasBeenClicked = selectedCards.some(card => card.id === cardId);
+        if(!hasBeenClicked){
+            // if it isn't, then add that card to the selectedCards (score will automatically increment)
+            setSelectedCards((previousCards) =>
+                [...previousCards],
+                // add the object with the corresponding ID
+            )
+            // randomly shuffle the cards and display them in a new order
+            shuffleCards();
+        } else {
+            // If it is already in the selectedCards, the user has lost.
+            // Make the game inactive and display the gameOverModal with their score.
+            setIsGameOver(true);
+            // If the current score is a new highScore, set it.
+            if(score > highScore) setHighScore(score);
+            // Display some sort of gameOver modal?
+        }
     }
+
+    // Need a function to reset the game once a round has been completed
     
-    function shuffleCards(cards){
-        // Need a function to randomly re-arrange all cards
+
+    // Call this function inside the handleCardClick() event to randomly shuffle cards every time the user clicks a card successfully
+    function shuffleCards(){
+        setCards((previousCards) => {
+            const shuffledArray = [...previousCards]
+
+            for(let i = shuffledArray.length - 1; i > 0; i--){
+                const j = Math.floor(Math.random() + (i + 1));
+                [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];
+            }
+
+            return shuffledArray;
+        })
     }
 
     async function fetchCards(){
         // API-calling function to get 20 cards
 
         // Take info from API and create a newObj with id, name, imageUrl
+
         // Push into the cards Array
+
+        // shuffleCards()
     }
 
     useEffect(() =>{
@@ -30,15 +69,14 @@ export default function App() {
 
     return (
         <div className="page-container">
-            {/* Make the header a component */}
             <header className="header-section">
-                {/* Title of the game */}
-                {/* Dropdown menu to explain the rules */}
+                <Header />
+                <Scoreboard currentScore={score} highScore={highScore}/>
             </header>
 
             <main className="main-section">
                 <div className="card-grid">
-                    {/* map through cards and create 20x PhotoCard components in grid */}
+                    <CardGrid />
                 </div>
             </main>
 
