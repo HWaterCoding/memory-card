@@ -41,8 +41,7 @@ function shuffleArray(array) {
   for (let i = shuffledArray.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
 
-    [shuffledArray[i], shuffledArray[j]] =
-      [shuffledArray[j], shuffledArray[i]];
+    [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];
   }
 
   return shuffledArray;
@@ -51,10 +50,10 @@ function shuffleArray(array) {
 // App component 
 export default function App() {
     const [cards, setCards] = useState([]);
-    const [selectedCards, setSelectedCards] = useState([]);
+    const [selectedCardIds, setselectedCardIds] = useState([]);
     const [highScore, setHighScore] = useState(0);
-    const [isGameOver, setIsGameOver] = useState(false);
-    const score = selectedCards.length;
+    const [gameStatus, setGameStatus] = useState("playing");
+    const score = selectedCardIds.length;
 
 
     // Effects:
@@ -65,21 +64,22 @@ export default function App() {
 
     function handleCardClick(cardId){
         // Make sure the game is not in an "over" state (probably can't happen later)
-        if(isGameOver) return;
+        if(gameStatus !== "playing") return;
         // Check if the ID attached to the card clicked is already in the selectedCards state (includes() method)
-        const hasBeenClicked = selectedCards.some(card => card.id === cardId);
+        const hasBeenClicked = selectedCardIds.includes(cardId);
         if(!hasBeenClicked){
             // if it isn't, then add that card to the selectedCards (score will automatically increment)
-            setSelectedCards((previousCards) =>
-                [...previousCards],
-                // add the object with the corresponding ID
-            )
+            setselectedCardIds((previousCards) => [
+                ...previousCards,
+                cardId,
+            ]);
+
             // randomly shuffle the cards and display them in a new order
             setCards(shuffleArray(cards));
         } else {
             // If it is already in the selectedCards, the user has lost.
             // Make the game inactive and display the gameOverModal with their score.
-            setIsGameOver(true);
+            setGameStatus("gameOver");
             // If the current score is a new highScore, set it.
             if(score > highScore) setHighScore(score);
             // Display some sort of gameOver modal that lasts for a fixed period of time, displaying the result.

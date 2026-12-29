@@ -7,8 +7,7 @@ export default function Header(){
 
     // onClick function for handling the display and closing of the instructions section
     function handleClickInstructions(){
-        isInstructionsOpen ? "display" : "hide";
-        setIsInstructionsOpen(!isInstructionsOpen);
+        setIsInstructionsOpen(previous => !previous);
     }
 
     return (
@@ -19,7 +18,7 @@ export default function Header(){
                 Instructions
             </button>
             <div className="instructions-card">
-                {/* {isInstructionsOpen ?? <InstructionCard />} */}
+                {/* {isInstructionsOpen && <InstructionCard />} */}
             </div>
         </header>
     )
