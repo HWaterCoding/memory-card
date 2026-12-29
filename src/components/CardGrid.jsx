@@ -1,4 +1,3 @@
-import { useState } from "react"
 import PhotoCard from "./PhotoCard.jsx"
 
 export default function CardGrid({ cards, handleCardClick }){
@@ -10,6 +9,7 @@ export default function CardGrid({ cards, handleCardClick }){
                 <PhotoCard 
                     id={card.id} 
                     imageUrl={card.imageUrl} 
+                    name={card.name}
                     handleCardClick={handleCardClick}
                 />
             })}

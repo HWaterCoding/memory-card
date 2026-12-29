@@ -4,17 +4,34 @@ import { useState, useEffect } from "react"
 import CardGrid from "./components/CardGrid.jsx";
 import Header from "./components/Header.jsx";
 import Scoreboard from "./components/ScoreBoard.jsx";
-// Functions
 
 
 // API-calling function to get 20 cards
 async function fetchCards(){
+    try{
+        const response = await fetch("https://www.onepieceapi.com/api/characters?limit=20");
 
-    // Take info from API and create a newObj with id, name, imageUrl
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
 
-    // Push into the cards Array
+        const data = await response.json();
 
-    // shuffleCards()
+        console.log(data);
+
+        // Take info from API and create a newObj with id, name, imageUrl
+        // (on assumption "data" will return 20 cards)
+        const cards = data.map((card) => ({
+            id: card.id,
+            imageUrl: card.image_Url,
+            name: card.name
+        }));
+
+        // Push into the cards Array
+        return cards;
+    } catch (error){
+        console.log("My error:" + error)
+    }
 }
 
 // Randomly shuffle the cards
@@ -65,16 +82,38 @@ export default function App() {
             setIsGameOver(true);
             // If the current score is a new highScore, set it.
             if(score > highScore) setHighScore(score);
-            // Display some sort of gameOver modal?
+            // Display some sort of gameOver modal that lasts for a fixed period of time, displaying the result.
         }
     }
 
+
     // Need a function to reset the game once a round has been completed
+    function resetGame(){
+        // This function will need to display a modal that displays the user score for 5 seconds
+        // The modal will then disappear. 
+        // The function needs to clear the selectedCards array (this will automatically update the score variable)
+        // setIsGameOver(false)
+    }
 
+
+    // Fetch the cards from the API on the component mounting only
     useEffect(() =>{
-        // use effect to fetch the data from the API
-    }, [])
+        async function loadCards(){
+            try{
+                const fetchedCards = await fetchCards();
 
+                console.log(fetchedCards);
+
+                setCards(shuffleArray(fetchedCards));
+            } catch (error) {
+                console.log("My Error:" + error)
+            }
+        }
+
+        loadCards();
+
+        // possible clean up function?
+    }, [])
 
 
     return (
@@ -86,7 +125,7 @@ export default function App() {
 
             <main className="main-section">
                 <div className="card-grid">
-                    <CardGrid />
+                    <CardGrid cards={cards} handleCardClick={handleCardClick}/>
                 </div>
             </main>
 
