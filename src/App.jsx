@@ -1,8 +1,11 @@
-// Imports
+// Hooks
 import { useState, useEffect } from "react"
+// Components
 import CardGrid from "./components/CardGrid.jsx";
 import Header from "./components/Header.jsx";
 import Scoreboard from "./components/ScoreBoard.jsx";
+// Functions
+import shuffleArray from "./utilities/shuffleArray.js";
 
 export default function App() {
     const [cards, setCards] = useState([]);
@@ -10,6 +13,13 @@ export default function App() {
     const [highScore, setHighScore] = useState(0);
     const [isGameOver, setIsGameOver] = useState(false);
     const score = selectedCards.length;
+
+
+    // Effects:
+    // When this component mounts, I need to fetch the info from the API
+    // I do not need to re-fetch any info afterwards, and instead just shuffle the deck.
+    // Shuffle the deck with an event listener, not an effect.
+
 
     function handleCardClick(cardId){
         // Make sure the game is not in an "over" state (probably can't happen later)
@@ -23,7 +33,7 @@ export default function App() {
                 // add the object with the corresponding ID
             )
             // randomly shuffle the cards and display them in a new order
-            shuffleCards();
+            setCards(shuffleArray(cards));
         } else {
             // If it is already in the selectedCards, the user has lost.
             // Make the game inactive and display the gameOverModal with their score.
@@ -35,24 +45,9 @@ export default function App() {
     }
 
     // Need a function to reset the game once a round has been completed
-    
 
-    // Call this function inside the handleCardClick() event to randomly shuffle cards every time the user clicks a card successfully
-    function shuffleCards(){
-        setCards((previousCards) => {
-            const shuffledArray = [...previousCards]
-
-            for(let i = shuffledArray.length - 1; i > 0; i--){
-                const j = Math.floor(Math.random() + (i + 1));
-                [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];
-            }
-
-            return shuffledArray;
-        })
-    }
-
+    // API-calling function to get 20 cards
     async function fetchCards(){
-        // API-calling function to get 20 cards
 
         // Take info from API and create a newObj with id, name, imageUrl
 
