@@ -87,6 +87,7 @@ export default function App() {
     }
 
 
+    // CONSIDER MAKING THIS AN EFFECT...
     // Need a function to reset the game once a round has been completed
     function resetGame(){
         // This function will need to display a modal that displays the user score for 5 seconds
@@ -138,16 +139,13 @@ export default function App() {
 
 
 
-// Format of the project:
+// To-Do:
+// 1. Fix API call to make it work properly (read documentation on how to fetch specific characters)
 
-// Header will contain a drop-down element (similar to Battle ship design) that will explain the game to users.
+// 2. Get visible card grid working after API call fix
 
+// 3. Add a GameOverModal component to be displayed when the game has concluded.
+//    Add a second effect to App() to handle the GameOverModal logic (Dependency would be the isGameOver state)
+//    Can probably remove resetGame() function and turn the auto reset feature into an effect
 
-// Body of document will contain container for a 5x4 grid of 20 photo-cards (One Piece themed)
-// Attach a One Piece theme background image to the body of the document
-
-// CardGrid component should contain a function that randomly shuffles the cards order anytime someone clicks a card. (We will have to write this as a callback to attach to each individual PhotoCard component)
-
-// Create a component to keep track of the score, as well. Each time a unique card is successfully chosen, increment the score. When the game ends, save that score to a state variable.
-
-// Footer will simply contain a link to Github
+// 4. Add the instructions drop-down to the header.
