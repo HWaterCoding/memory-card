@@ -5,8 +5,33 @@ import CardGrid from "./components/CardGrid.jsx";
 import Header from "./components/Header.jsx";
 import Scoreboard from "./components/ScoreBoard.jsx";
 // Functions
-import shuffleArray from "./utilities/shuffleArray.js";
 
+
+// API-calling function to get 20 cards
+async function fetchCards(){
+
+    // Take info from API and create a newObj with id, name, imageUrl
+
+    // Push into the cards Array
+
+    // shuffleCards()
+}
+
+// Randomly shuffle the cards
+function shuffleArray(array) {
+  const shuffledArray = [...array];
+
+  for (let i = shuffledArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffledArray[i], shuffledArray[j]] =
+      [shuffledArray[j], shuffledArray[i]];
+  }
+
+  return shuffledArray;
+}
+
+// App component 
 export default function App() {
     const [cards, setCards] = useState([]);
     const [selectedCards, setSelectedCards] = useState([]);
@@ -45,16 +70,6 @@ export default function App() {
     }
 
     // Need a function to reset the game once a round has been completed
-
-    // API-calling function to get 20 cards
-    async function fetchCards(){
-
-        // Take info from API and create a newObj with id, name, imageUrl
-
-        // Push into the cards Array
-
-        // shuffleCards()
-    }
 
     useEffect(() =>{
         // use effect to fetch the data from the API
