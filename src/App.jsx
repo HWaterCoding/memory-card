@@ -5,11 +5,34 @@ import CardGrid from "./components/CardGrid.jsx";
 import Header from "./components/Header.jsx";
 import Scoreboard from "./components/ScoreBoard.jsx";
 
+// List of character ID's that will be used for the memory cards.
+const characterIDs = [
+    "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c", //luffy
+    "a90303a5-0e88-4934-9cf2-012ed5af7183", //robin
+    "f1334198-fce8-4708-bf10-5167b646716f", //sanji
+    "faf3b05c-f6e6-402f-85bc-f1a707be8e8d", //zoro
+    "569599c1-91f6-4512-9521-7680efaa6c1c", //jinbe
+    "bd288065-0d18-4091-b548-25ba3f522b29", //usopp
+    "3ebbc5c0-c096-4c78-9c37-7711dcbea676", //franky
+    "baae92a0-0b52-4e4e-a679-dd695e280664", //brook
+    "469b5f4e-11e3-441e-adcc-6c943dd1e016", //nami
+    "e4990ff3-5448-4c72-8ff6-bed2665ae117", //chopper
+    "2e40813e-e1df-4806-8c8b-fbdd978be7ce", //zeus
+    "d1055a39-3785-4658-aa07-4c7837089f9c", //vivi
+    "0d273314-dabd-4be7-91db-b88bd4bf5a29", //ace
+    "f44e6c0a-b308-4ce5-9cd1-567a26e4c66e", //karoo
+    "89171a04-06b3-44d5-84f3-efc3423c28cd", //whitebeard
+    "478a2ba5-14d1-4db4-952a-11bb441b11f2", //blackbeard
+    "87f24734-b6fc-44de-9b04-a3c2eb1b4d6a", //shanks
+    "d6bd3dbe-778a-415c-8887-c3afb1db8f4a", //kaido
+    "76328c3f-7cb8-4ecf-9682-6b16e9c43535", //doflamingo
+    "d97d1d19-0873-4c48-8014-2a4578344895", //law
+];
 
-// API-calling function to get 20 cards
-async function fetchCards(){
+// Take in one of the above character ID's, call the API, and return that character object.
+async function fetchCharacter(id){
     try{
-        const response = await fetch("https://www.onepieceapi.com/api/characters?limit=20");
+        const response = await fetch(`https://www.onepieceapi.com/api/characters/${id}`);
 
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
@@ -19,20 +42,30 @@ async function fetchCards(){
 
         console.log(data);
 
-        // Take info from API and create a newObj with id, name, imageUrl
-        // (on assumption "data" will return 20 cards)
-        const cards = data.map((card) => ({
-            id: card.id,
-            imageUrl: card.image_Url,
-            name: card.name
-        }));
-
-        // Push into the cards Array
-        return cards;
+        // Take character info from API and create a new object with id, name, imageUrl
+        return {
+            id,
+            name: data.name.en,
+            imageUrl: data.image_Url
+        }
     } catch (error){
-        console.log("My error:" + error)
+        console.log("My error:" + error);
+        throw error;
     }
 }
+
+// Call fetchCharacter() on each characters ID to return a single array containing all character objects.
+async function fetchCards() {
+  const promises = characterIDs.map(fetchCharacter);
+
+  const cards = await Promise.all(promises);
+
+  console.log(cards);
+
+  return cards;
+}
+
+
 
 // Randomly shuffle the cards
 function shuffleArray(array) {
